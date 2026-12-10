@@ -1,0 +1,4 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@plugin "goth-ui";
+@import "./docs.css";

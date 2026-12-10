@@ -1,0 +1,17 @@
+{
+  "name": "goth-ui-example-band",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Dava Rizqi Pradipta (Frontdave)",
+  "type": "module",
+  "scripts": {
+    "build": "node ../../scripts/build-site.mjs examples/band"
+  },
+  "dependencies": {
+    "goth-ui": "0.1.0"
+  },
+  "engines": {
+    "node": "^22.24.0 || ^24.24.0 || >=26.15.0"
+  }
+}

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="gothic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goth UI — gothic components for Tailwind CSS</title>
+  <meta name="description" content="Goth UI is a Tailwind CSS v4 plugin with four gothic themes: gothic, band, vintage, and noir.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230B0709' width='32' height='32'/%3E%3Cpath fill='%23C2A25A' d='M16 3c-4 6-7 10-7 16a7 7 0 0 0 14 0c0-6-3-10-7-16z'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var allowed = { gothic: 1, band: 1, vintage: 1, noir: 1 };
+      var query = new URLSearchParams(location.search).get("theme");
+      var stored = null;
+      try { stored = localStorage.getItem("goth-theme"); } catch (error) {}
+      var theme = allowed[query] ? query : allowed[stored] ? stored : "gothic";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Courier+Prime:ital,wght@0,400;0,700&amp;family=IM+Fell+DW+Pica&amp;family=IM+Fell+English:ital@0;1&amp;family=Metal+Mania&amp;family=Old+Standard+TT:ital,wght@0,400;0,700&amp;family=Oswald:wght@500;600&amp;family=Permanent+Marker&amp;family=Pirata+One&amp;family=Special+Elite&amp;family=UnifrakturMaguntia&amp;display=swap">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="docs-shell">
+    <aside class="docs-nav">
+      <p class="docs-mark">Goth UI</p>
+      <p class="docs-version">v0.1.0</p>
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button class="btn btn-sm btn-ghost" type="button" data-theme-set="gothic" aria-pressed="false">Gothic</button>
+        <button class="btn btn-sm btn-ghost" type="button" data-theme-set="band" aria-pressed="false">Band</button>
+        <button class="btn btn-sm btn-ghost" type="button" data-theme-set="vintage" aria-pressed="false">Vintage</button>
+        <button class="btn btn-sm btn-ghost" type="button" data-theme-set="noir" aria-pressed="false">Noir</button>
+      </div>
+      <nav class="docs-nav-links" aria-label="On this page">
+        <a href="#install">Install</a>
+        <a href="#button">Button</a>
+        <a href="#card">Card</a>
+        <a href="#badge">Badge</a>
+        <a href="#field">Field</a>
+        <a href="#navbar">Navbar</a>
+        <a href="#alert">Alert</a>
+        <a href="#divider">Divider</a>
+        <a href="#modal">Modal</a>
+        <a href="#tabs">Tabs</a>
+        <a href="#table">Table</a>
+        <a href="#tracklist">Tracklist</a>
+        <a href="#tour">Tour date</a>
+        <a href="#hero">Hero</a>
+        <a href="#access">Access</a>
+      </nav>
+    </aside>
+    <main class="docs-main" id="main">
+      <div class="docs-wrap">
+        <header class="docs-hero">
+          <p class="docs-kicker">Tailwind CSS v4 plugin</p>
+          <h1>Goth UI</h1>
+          <p class="docs-lede">Semantic classes for sites that should feel like a chapel, a photocopied flyer, a chemist’s label, or a case file. Switch the theme. The classes stay put.</p>
+          <div class="docs-row">
+            <button class="btn btn-primary" type="button">Buy ticket</button>
+            <button class="btn btn-secondary" type="button">Second</button>
+            <button class="btn btn-outline" type="button">Outline</button>
+            <button class="btn btn-ghost" type="button">Ghost</button>
+          </div>
+          <div class="docs-row">
+            <span class="badge badge-outline">Tonight</span>
+            <span class="badge badge-primary">Live</span>
+            <span class="badge badge-sticker">Sold out</span>
+          </div>
+        </header>
+
+        <section class="docs-section" id="install">
+          <h2>Install</h2>
+          <p>Tailwind CSS v4 is the only peer dependency. Put <code>data-theme</code> on the page. Gothic is the default when the attribute is absent.</p>
+          <pre class="docs-code"><code>npm install goth-ui
+/* app.css */
+@import "tailwindcss";
+@plugin "goth-ui";</code></pre>
+          <pre class="docs-code"><code>&lt;html data-theme="band"&gt;
+  &lt;button class="btn btn-primary"&gt;Buy ticket&lt;/button&gt;
+&lt;/html&gt;</code></pre>
+        </section>
+
+        <section class="docs-section" id="button">
+          <h2>Button</h2>
+          <p>Primary, secondary, outline, and ghost. Sizes are <code>btn-sm</code> and <code>btn-lg</code>. The border uses the line color, which clears 3:1 against the page, even when a fill such as blood red does not.</p>
+          <div class="docs-specimen">
+            <button class="btn btn-primary btn-sm" type="button">Small</button>
+            <button class="btn btn-primary" type="button">Default</button>
+            <button class="btn btn-primary btn-lg" type="button">Large</button>
+            <button class="btn btn-secondary" type="button">Secondary</button>
+            <button class="btn" type="button" disabled>Disabled</button>
+          </div>
+        </section>
+
+        <section class="docs-section" id="card">
+          <h2>Card</h2>
+          <p><code>card-relic</code> draws the theme frame. <code>card-paper</code> flips to the paper ink so a flyer can sit on a dark page.</p>
+          <div class="docs-specimen docs-specimen-stack">
+            <div class="docs-grid">
+              <article class="card card-relic">
+                <div class="card-body">
+                  <h3 class="card-title">Limited pressing</h3>
+                  <p>Three hundred copies, numbered on the spine.</p>
+                  <div class="card-actions"><a class="btn btn-primary btn-sm" href="#merch">View</a></div>
+                </div>
+              </article>
+              <article class="card card-paper">
+                <div class="card-body">
+                  <h3 class="card-title">Handbill</h3>
+                  <p>Set in the paper palette, not the page ink.</p>
+                  <span class="badge badge-sticker">Door 8</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section" id="badge">
+          <h2>Badge</h2>
+          <p>The sticker variant rotates only in the band theme. The words carry the status.</p>
+          <div class="docs-specimen">
+            <span class="badge">Neutral</span>
+            <span class="badge badge-outline">Outline</span>
+            <span class="badge badge-primary">Primary</span>
+            <span class="badge badge-secondary">Secondary</span>
+            <span class="badge badge-sticker">Sold out</span>
+          </div>
+        </section>
+
+        <section class="docs-section" id="field">
+          <h2>Field</h2>
+          <p>Label, hint, and error. The error border and message use the danger text color, which passes on both surfaces.</p>
+          <div class="docs-specimen docs-specimen-stack">
+            <div class="docs-form field">
+              <label class="label" for="email">Email</label>
+              <input class="input is-error" id="email" name="email" type="email" value="not-an-email" aria-invalid="true" aria-describedby="email-error">
+              <p class="field-error" id="email-error">Enter a valid email.</p>
+            </div>
+            <div class="docs-form field">
+              <label class="label" for="city">City</label>
+              <select class="select" id="city" name="city">
+                <option>Jakarta</option>
+                <option>Bandung</option>
+                <option>Berlin</option>
+              </select>
+              <p class="field-hint">Used on the tour poster.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section" id="navbar">
+          <h2>Navbar</h2>
+          <p>Sticky on a real page. The menu button sets <code>aria-expanded</code> and toggles <code>is-open</code>.</p>
+          <div class="docs-specimen docs-specimen-stack">
+            <nav class="navbar">
+              <a class="navbar-brand" href="#main">Hollow Choir</a>
+              <button class="navbar-burger" type="button" aria-expanded="false" aria-controls="docs-menu">
+                <span class="sr-only">Menu</span>
+                <span class="navbar-burger-bars" aria-hidden="true"></span>
+              </button>
+              <div class="navbar-menu" id="docs-menu">
+                <a href="#tracklist">Record</a>
+                <a href="#tour">Tour</a>
+                <a href="#hero">Hero</a>
+              </div>
+            </nav>
+          </div>
+        </section>
+
+        <section class="docs-section" id="alert">
+          <h2>Alert</h2>
+          <p>Soft alerts keep body text on a surface and use a colored edge. Solid alerts fill the status color and keep a line-colored frame.</p>
+          <div class="docs-specimen docs-specimen-stack">
+            <div class="alert alert-info" role="status">
+              <p class="alert-title">Info</p>
+              <p>Doors open one hour before the set.</p>
+            </div>
+            <div class="alert alert-success" role="status">
+              <p class="alert-title">Success</p>
+              <p>You are on the list.</p>
+            </div>
+            <div class="alert alert-warning" role="status">
+              <p class="alert-title">Warning</p>
+              <p>This date is almost gone.</p>
+            </div>
+            <div class="alert alert-danger" role="alert">
+              <p class="alert-title">Danger</p>
+              <p>This date is sold out.</p>
+            </div>
+            <div class="alert alert-solid alert-danger" role="alert">
+              <p class="alert-title">Solid</p>
+              <p>Filled status, still readable.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section" id="divider">
+          <h2>Ornamental divider</h2>
+          <p>The mark is a mask, so it takes the line color of the active theme.</p>
+          <div class="divider-ornate" role="separator" aria-hidden="true"></div>
+        </section>
+
+        <section class="docs-section" id="modal">
+          <h2>Modal</h2>
+          <p>A native dialog. Escape closes it, focus stays inside, and the backdrop click closes it too.</p>
+          <div class="docs-specimen">
+            <button class="btn btn-primary" type="button" data-open="sample-dialog">Open dialog</button>
+          </div>
+          <dialog class="modal" id="sample-dialog" aria-labelledby="sample-title">
+            <div class="modal-box">
+              <h2 id="sample-title">The Catacombs</h2>
+              <p>Jakarta, 12 December. This seat is held for ten minutes.</p>
+              <form method="dialog" class="modal-action">
+                <button class="btn btn-ghost" type="submit">Close</button>
+                <button class="btn btn-primary" type="submit">Continue</button>
+              </form>
+            </div>
+          </dialog>
+        </section>
+
+        <section class="docs-section" id="tabs">
+          <h2>Tabs</h2>
+          <p>Arrow keys move between tabs. The panel that is not selected is hidden.</p>
+          <div class="tabs" data-tabs>
+            <div class="tablist" role="tablist" aria-label="Record">
+              <button class="tab" type="button" role="tab" id="tab-tracks" aria-controls="panel-tracks" aria-selected="true">Tracks</button>
+              <button class="tab" type="button" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" tabindex="-1">Notes</button>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-tracks" aria-labelledby="tab-tracks">
+              <p>Eight songs, recorded in a stone room with the amplifiers in the nave.</p>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" hidden>
+              <p class="font-companion">The second guitar enters only after the bell.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section" id="table">
+          <h2>Table</h2>
+          <p>A caption, column headers, and an optional zebra stripe. The wrap scrolls instead of stretching the page.</p>
+          <div class="table-wrap">
+            <table class="table table-zebra">
+              <caption>Set times</caption>
+              <thead>
+                <tr><th scope="col">City</th><th scope="col">Room</th><th scope="col">Doors</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Jakarta</td><td>The Catacombs</td><td>19:00</td></tr>
+                <tr><td>Bandung</td><td>Gedung Kesenian</td><td>19:30</td></tr>
+                <tr><td>Berlin</td><td>Chapel of Noise</td><td>20:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="docs-section" id="tracklist">
+          <h2>Tracklist</h2>
+          <p>The playing row says “Playing”. The pulse on the mark stops when reduced motion is requested.</p>
+          <ol class="tracklist">
+            <li class="track is-playing">
+              <span class="track-num">01</span>
+              <span class="track-title">Procession of Ash <span class="track-state">Playing</span></span>
+              <span class="track-duration">4:12</span>
+            </li>
+            <li class="track">
+              <span class="track-num">02</span>
+              <span class="track-title">Black Nave</span>
+              <span class="track-duration">5:01</span>
+            </li>
+            <li class="track">
+              <span class="track-num">03</span>
+              <span class="track-title">Teeth of the Bell</span>
+              <span class="track-duration">3:44</span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="docs-section" id="tour">
+          <h2>Tour date</h2>
+          <p>Date, venue, city, and either tickets or a sold-out sticker.</p>
+          <div class="docs-specimen docs-specimen-stack">
+            <article class="tour-card">
+              <time class="tour-date" datetime="2026-12-12">
+                <span class="tour-month">Dec</span>
+                <span class="tour-day">12</span>
+              </time>
+              <div>
+                <h3 class="tour-venue">The Catacombs</h3>
+                <p class="tour-city">Jakarta</p>
+              </div>
+              <div class="tour-action"><span class="badge badge-sticker">Sold out</span></div>
+            </article>
+            <article class="tour-card">
+              <time class="tour-date" datetime="2026-12-19">
+                <span class="tour-month">Dec</span>
+                <span class="tour-day">19</span>
+              </time>
+              <div>
+                <h3 class="tour-venue">Chapel of Noise</h3>
+                <p class="tour-city">Berlin</p>
+              </div>
+              <div class="tour-action"><a class="btn btn-primary btn-sm" href="#tickets">Tickets</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="docs-section" id="hero">
+          <h2>Hero</h2>
+          <p>The display face is only the large title. Blackletter is never used on buttons or paragraphs.</p>
+          <div class="docs-specimen docs-specimen-stack">
+            <header class="hero">
+              <p class="hero-kicker">Winter ritual</p>
+              <h3 class="hero-title">Hollow Choir</h3>
+              <p class="hero-subtitle">A winter mass for electric guitar.</p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#tracklist">Listen</a>
+                <a class="btn btn-outline" href="#tour">Tour dates</a>
+              </div>
+            </header>
+          </div>
+        </section>
+
+        <section class="docs-section" id="access">
+          <h2>Access</h2>
+          <p>Text pairs in every theme clear 4.5:1. Focus rings use the focus color and clear 3:1 against both surfaces. Grain and the playing pulse are removed under <code>prefers-reduced-motion</code>. Static vignettes, halftone, and blind shadows stay, because they do not move.</p>
+          <p>An MCP server ships beside the plugin. Ask it for <code>list_components</code>, <code>get_component</code>, <code>list_themes</code>, <code>get_theme_tokens</code>, <code>create_theme</code>, <code>scaffold_page</code>, or <code>check_contrast</code> instead of guessing class names.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script type="module">
+    import { initGoth } from "./behaviors.js";
+
+    const allowed = ["gothic", "band", "vintage", "noir"];
+    const buttons = [...document.querySelectorAll("[data-theme-set]")];
+
+    function paint(theme) {
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem("goth-theme", theme); } catch (error) {}
+      const url = new URL(location.href);
+      url.searchParams.set("theme", theme);
+      history.replaceState(null, "", url);
+      for (const button of buttons) {
+        const on = button.getAttribute("data-theme-set") === theme;
+        button.setAttribute("aria-pressed", on ? "true" : "false");
+        button.classList.toggle("btn-primary", on);
+        button.classList.toggle("btn-ghost", !on);
+      }
+    }
+
+    paint(document.documentElement.dataset.theme || "gothic");
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const theme = button.getAttribute("data-theme-set");
+        if (theme && allowed.includes(theme)) paint(theme);
+      });
+    }
+    initGoth();
+  </script>
+</body>
+</html>

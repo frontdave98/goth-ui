@@ -1,0 +1,32 @@
+{
+  "name": "goth-ui-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Goth UI monorepo: a gothic Tailwind CSS v4 component-class plugin and MCP server.",
+  "license": "MIT",
+  "author": "Dava Rizqi Pradipta (Frontdave)",
+  "engines": {
+    "node": "^22.24.0 || ^24.24.0 || >=26.15.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w goth-ui && npm run build -w goth-ui-mcp && npm run build -w goth-ui-docs && npm run build -w goth-ui-example-band",
+    "lint": "npm run build -w goth-ui && npm run lint -w goth-ui-mcp && node --check packages/core/src/plugin.mjs && node --check packages/core/src/behaviors.js && node --check packages/core/scripts/build.mjs && node --check packages/core/src/lib/contrast.mjs && node --check packages/core/src/lib/css-to-object.mjs && node --check packages/core/src/lib/theme-css.mjs && node --check packages/core/src/lib/ornaments.mjs && node --check packages/core/src/tokens.mjs && node --check packages/core/src/catalog.mjs && node --check packages/core/src/fonts.mjs && node --check scripts/check-node.mjs && node --check scripts/check-licenses.mjs && node --check scripts/serve.mjs && node --check scripts/build-site.mjs",
+    "test": "npm run build && node --test",
+    "check-node": "node scripts/check-node.mjs",
+    "audit:ci": "npm audit --audit-level=low",
+    "docs": "npm run build -w goth-ui && npm run build -w goth-ui-docs && node scripts/serve.mjs apps/docs/dist 4173",
+    "example": "npm run build -w goth-ui && npm run build -w goth-ui-example-band && node scripts/serve.mjs examples/band/dist 4174"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.1.0",
+    "@tailwindcss/cli": "4.3.5",
+    "@types/node": "24.19.4",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "goth-ui-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Goth UI: components, themes, scaffolds, and contrast checks over stdio.",
+  "license": "MIT",
+  "author": "Dava Rizqi Pradipta (Frontdave)",
+  "type": "module",
+  "keywords": [
+    "mcp",
+    "goth-ui",
+    "tailwindcss",
+    "design-system"
+  ],
+  "bin": {
+    "goth-ui-mcp": "./bin/goth-ui-mcp.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-generated.mjs",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": "^22.24.0 || ^24.24.0 || >=26.15.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/frontdave98/goth-ui.git",
+    "directory": "packages/mcp"
+  }
+}

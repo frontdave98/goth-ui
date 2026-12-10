@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+*.tsbuildinfo
+coverage/
+.astro/
+packages/mcp/src/generated/*
+!packages/mcp/src/generated/.gitignore
+!packages/mcp/src/generated/*.d.mts
